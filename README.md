@@ -48,4 +48,9 @@ Markdown / MDXで記述します。画像は同じ記事ディレクトリの `i
 
 1. `articles/<slug>/` を作成し、`index.mdx` と `images/` を用意する
 2. `main` ブランチにpush(直接pushでもPR mergeでも可)
-3. GitHub Actions (`.github/workflows/notify-build.yml`) がホスティング先(Netlify / Cloudflare Pages)のDeploy Hookを呼び出し、サイトが自動的に再ビルドされる
+3. GitHub Actions (`.github/workflows/notify-build.yml`) がNetlifyのBuild Hookを呼び出し、サイトが自動的に再ビルドされる
+
+### 事前準備
+
+- Netlifyのサイト設定 → **Build & deploy → Build hooks** でBuild Hook URLを発行する
+- このリポジトリの **Settings → Secrets and variables → Actions → Repository secrets** に `NETLIFY_BUILD_HOOK_URL` として登録する(ワークフローに `environment:` を指定していないため、Environment secretsではなくRepository secretsを使う)
