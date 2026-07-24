@@ -8,5 +8,5 @@ jobs:
   trigger:
     runs-on: ubuntu-latest
     steps:
-      - name: Call deploy hook
-        run: curl -X POST -sf "${{ secrets.DEPLOY_HOOK_URL }}"
+      - name: Call Netlify build hook
+        run: curl -X POST -sf "${{ secrets.NETLIFY_BUILD_HOOK_URL }}"
