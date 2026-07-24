@@ -1,0 +1,12 @@
+name: Notify site build
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call deploy hook
+        run: curl -X POST -sf "${{ secrets.DEPLOY_HOOK_URL }}"
