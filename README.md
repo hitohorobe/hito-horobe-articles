@@ -44,6 +44,36 @@ Markdown / MDXで記述します。画像は同じ記事ディレクトリの `i
 - `"..."` の部分(タイトル属性)は**キャプション**として扱われ、サイト側で `<figure><figcaption>` に変換されます。キャプション不要な場合は省略できます。
 - 画像をリンクにしたい場合は `[![alt](./images/fig-001.jpg "caption")](https://example.com)` のように書けます。
 
+## URL埋め込み(リンクカード)
+
+段落にURLだけを単独で貼ると、note.comのようにOGP情報(タイトル・説明・サムネイル画像)を使ったリンクカードとして表示されます。
+
+```md
+https://example.com/some-article
+```
+
+文章中に埋め込むリンク(`本文中の[こちら](https://example.com)のような文章`)は対象外で、通常のテキストリンクのまま表示されます。カード化されるのは「その段落がリンクだけで構成されている」場合のみです。
+
+リンクのtitle属性で表示形式を指定できます(画像キャプションと同じ書き方です):
+
+| 書き方 | 結果 |
+| --- | --- |
+| `https://example.com/some-article` | 大型カード(画像を中央に大きく配置。デフォルト) |
+| `[テキスト](https://example.com/some-article "small")` | 小型カード(右側に小さいサムネイル) |
+| `[テキスト](https://example.com/some-article "plain")` | カード化せず、通常のテキストリンクのまま |
+
+## 執筆中のプレビュー
+
+このリポジトリ単体にはスタイルが無いため、[hito-horobe.net](https://github.com/hitohorobe/hito-horobe.net)リポジトリのdevサーバーを使ってプレビューします。
+
+1. `hito-horobe.net`をこのリポジトリと兄弟ディレクトリとしてclone
+2. `hito-horobe.net/.env` に以下を設定
+   ```
+   CONTENT_LOCAL_PATH=../hito-horobe-articles
+   ```
+3. `hito-horobe.net`側で `npm run dev`
+4. このリポジトリ側でMDXファイルを編集・保存すると、コミット前でもブラウザが自動的にホットリロードされる
+
 ## 公開の流れ
 
 1. `articles/<slug>/` を作成し、`index.mdx` と `images/` を用意する
