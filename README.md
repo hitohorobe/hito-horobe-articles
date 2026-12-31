@@ -9,6 +9,7 @@ articles/
   <slug>/
     index.mdx      # frontmatter + MDX本文
     images/         # この記事で使う画像
+link-previews/      # リンクカードの表示内容(自動生成。記事と一緒にコミットする)
 ```
 
 `<slug>` はそのままURL(`https://hito-horobe.net/articles/<slug>/`)になります。半角英数字とハイフンのみを推奨します。
@@ -61,6 +62,12 @@ https://example.com/some-article
 | `https://example.com/some-article` | 大型カード(画像を中央に大きく配置。デフォルト) |
 | `[テキスト](https://example.com/some-article "small")` | 小型カード(右側に小さいサムネイル) |
 | `[テキスト](https://example.com/some-article "plain")` | カード化せず、通常のテキストリンクのまま |
+
+### 取得結果の保存(`link-previews/`)
+
+カードのタイトルや画像は、プレビュー時に取得されて `link-previews/` にJSONで保存されます。本番のビルドサーバーからは取得できないサイト(楽天・ツクモなど)があるため、**新しいリンクを貼ったら一度プレビューで表示し、増えたJSONも記事と一緒にコミットしてください**。
+
+内容を取り直したいときは、該当するJSONを削除してから再度プレビューします(ファイル名はURLのハッシュなので、URLで検索すると見つかります)。
 
 ## 執筆中のプレビュー
 
