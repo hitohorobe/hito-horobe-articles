@@ -1,0 +1,7 @@
+{
+  "url": "https://note.com/hito_horobe/n/nadf7a5a156d3",
+  "title": "IFTTTを使ってX/TwitterとBlueskyに同時投稿する｜人間が大好き",
+  "description": "X/Twitterに投稿した内容をBlueskyにも同時投稿する方法の解説記事です。IFTTTを使います。 IFTTTでX/Twitter連携機能およびWebhookを使用する場合は有料プラン（IFTTT ProもしくはIFTTT Pro+）に加入する必要があります。費用はProプランで月3.49ドル（約533円）、年間契約すると月2.92ドル（約445円）。X APIの月200ドルと比較すると圧倒的に安いです。  1. Bluesky側の設定  事前にBlueskyのアカウントを取得しておく。 設定→アプリパスワード と進み、App Passwordを発行する。  \n\n\nBluesk",
+  "image": "https://assets.st-note.com/production/uploads/images/145204197/rectangle_large_type_2_ad997f5bd365bdaef505be997c307d04.png?fit=bounds&quality=85&width=1280",
+  "siteName": "note（ノート）"
+}
